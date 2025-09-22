@@ -75,13 +75,8 @@ const ButtonGroup = props => {
               // FIXME: This is a workaround to the borderColor and borderRadius bug
               // react-native ref: https://github.com/facebook/react-native/issues/8236
               styles.button,
-              i < buttons.length - 1 && {
-                borderRightWidth: i === 0 ? 0 : innerBorderWidth,
-                borderRightColor:
-                  (innerBorderStyle && innerBorderStyle.color) ||
-                  theme.colors.grey4,
-              },
-              i === 1 && {
+              // Add a single left border to all non-first buttons to avoid double-thick dividers
+              i > 0 && {
                 borderLeftWidth: innerBorderWidth,
                 borderLeftColor:
                   (innerBorderStyle && innerBorderStyle.color) ||

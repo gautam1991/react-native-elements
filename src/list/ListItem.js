@@ -354,10 +354,15 @@ const PadView = ({ children, pad, Component, ...props }) => {
   const Container = Component || View;
   return (
     <Container {...props}>
-      {React.Children.map(
-        childrens,
-        (child, index) =>
-          child && [child, index !== length - 1 && <View width={pad} />]
+      {React.Children.map(childrens, (child, index) =>
+        child
+          ? [
+              React.cloneElement(child, { key: `item-${index}` }),
+              index !== length - 1 && (
+                <View key={`spacer-${index}`} style={{ width: pad }} />
+              ),
+            ]
+          : null
       )}
     </Container>
   );

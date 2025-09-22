@@ -22,6 +22,7 @@ const Image = ({
 }) => {
   const [placeholderOpacity] = useState(new Animated.Value(1));
   const hasImage = typeof attributes.source !== 'undefined';
+  const flattenedStyle = StyleSheet.flatten(style) || {};
 
   const onLoad = () => {
     const minimumWait = 100;
@@ -50,8 +51,8 @@ const Image = ({
         style={[
           StyleSheet.absoluteFill,
           {
-            width: style.width,
-            height: style.height,
+            width: flattenedStyle.width,
+            height: flattenedStyle.height,
           },
         ]}
         testID="RNE__Image"
@@ -71,7 +72,7 @@ const Image = ({
         <View
           testID="RNE__Image__placeholder"
           style={StyleSheet.flatten([
-            style,
+            flattenedStyle,
             styles.placeholder,
             placeholderStyle,
           ])}
@@ -80,7 +81,7 @@ const Image = ({
         </View>
       </Animated.View>
 
-      <View style={style}>{children}</View>
+      <View style={flattenedStyle}>{children}</View>
     </View>
   );
 };
